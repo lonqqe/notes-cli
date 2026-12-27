@@ -50,3 +50,11 @@ class NoteBook:
         tags = Counter(tag for n in self.notes for tag in n["tags"])
         months = Counter(n["created_at"][:7] for n in self.notes)
         return {"total": len(self), "tags": dict(tags), "months": dict(sorted(months.items()))}
+    def search(self, query: str):
+        """Ищет заметки по заголовку или содержимому без учёта регистра."""
+        needle = query.casefold()
+        return [
+            note for note in self.notes
+            if needle in note["title"].casefold()
+            or needle in note["content"].casefold()
+        ]

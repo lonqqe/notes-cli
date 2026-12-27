@@ -3,7 +3,7 @@
 Итоговый проект по курсу «Программирование на Python». Консольная утилита хранит заметки в JSON, ищет по ключевым словам, фильтрует по тегам и датам, сортирует записи и выводит статистику.
 
 **Автор:** Константин Васильев · **Группа:** ИТ-3 · **Версия:** 1.0.0  
-**Репозиторий:** https://github.com/lonqqe/notes-cli (создать и опубликовать отдельно)
+**Репозиторий:** https://github.com/lonqqe/notes-cli
 
 ## Возможности
 - три режима: `process`, `analyze`, `stats`;
@@ -81,7 +81,7 @@ coverage run -m pytest tests/ -v
 coverage report
 coverage html
 ```
-Требование проекта — не менее 12 тестов и покрытие от 70%; целевой показатель по методичке для этого проекта — 15 тестов и 75%.
+Требование проекта — не менее 12 тестов и покрытие от 70%;
 
 ## Профилирование
 ```bash
@@ -104,15 +104,3 @@ python tools/profile_project.py
 ## Бонусные задания
 - GitHub Actions: `.github/workflows/tests.yml` — тесты при push и pull request.
 - `pyproject.toml`: установка `pip install -e .`.
-
-## Публикация на GitHub
-Создай пустой публичный репозиторий `notes-cli`, затем из папки проекта выполни:
-```bash
-git init
-git add .
-git commit -m "chore: initialize notes cli project"
-git branch -M main
-git remote add origin https://github.com/lonqqe/notes-cli.git
-git push -u origin main
-```
-Для соблюдения методички сделай минимум 6 осмысленных Conventional Commits и две feature-ветки, слитые в main. История не должна имитироваться задним числом.

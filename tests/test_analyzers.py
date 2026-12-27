@@ -24,3 +24,11 @@ def test_analyze_duplicates_and_tags():
     result=book.analyze(); assert result["total"] == 2; assert result["duplicate_titles"] == ["заметка"]; assert result["tags"]["python"] == 2
 def test_stats_months():
     result=NoteBook([NOTE]).stats(); assert result["months"] == {"2026-11":1}; assert result["total"] == 1
+def test_search_by_title():
+    assert NoteBook([NOTE]).search("ЗАМЕТКА") == [NOTE]
+
+def test_search_by_content():
+    assert NoteBook([NOTE]).search("тЕКСТ") == [NOTE]
+
+def test_search_no_match():
+    assert NoteBook([NOTE]).search("отсутствует") == []

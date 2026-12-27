@@ -1,4 +1,4 @@
-from notes_cli.factories import create_tag_filter, create_date_filter, create_keyword_search, create_pipeline
+from notes_cli.factories import create_tag_filter, create_date_filter, create_keyword_search, create_pipeline, create_status_filter
 NOTE = {"title":"Python заметки", "content":"Изучаем замыкания", "tags":["python", "учёба"], "created_at":"2026-11-12"}
 
 def test_tag_match(): assert create_tag_filter("python")(NOTE)
@@ -13,3 +13,10 @@ def test_keyword_miss(): assert not create_keyword_search("отсутствуе�
 def test_pipeline_all(): assert create_pipeline([create_tag_filter("python"), create_keyword_search("замыкания")])([NOTE]) == [NOTE]
 def test_pipeline_empty(): assert create_pipeline([])([NOTE]) == [NOTE]
 def test_pipeline_rejects(): assert create_pipeline([create_tag_filter("x")])([NOTE]) == []
+def test_status_filter_completed():
+    note = {"completed": True}
+    assert create_status_filter(True)(note)
+
+def test_status_filter_active():
+    note = {"completed": False}
+    assert create_status_filter(False)(note)

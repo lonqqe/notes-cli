@@ -30,3 +30,9 @@ def create_pipeline(filters: Iterable[Predicate]) -> Callable[[Iterable[Note]], 
     def pipeline(notes: Iterable[Note]) -> list[Note]:
         return [note for note in notes if all(predicate(note) for predicate in predicates)]
     return pipeline
+
+def create_status_filter(completed: bool) -> Predicate:
+    """Создаёт фильтр заметок по статусу выполнения."""
+    def predicate(note: Note) -> bool:
+        return bool(note.get("completed", False)) is completed
+    return predicate

@@ -68,7 +68,7 @@ python -m pip install -e ".[test]"
 python main.py --help
 python main.py -i data/notes.json -o data/output.json --mode process --tag python
 python main.py -i data/notes.json --mode analyze --keyword "проект" -v
-python main.py -i data/notes.json --mode stats --after-date 2026-11-01
+python main.py -i data/notes.json --mode stats
 python main.py -i data/notes.json --mode process --after-date 2026-11-01 --tag учёба
 ```
 
@@ -88,7 +88,7 @@ coverage html
 python -m cProfile -s cumulative main.py -i data/notes.json --mode process --tag python
 python tools/profile_project.py
 ```
-Профилирование запускается на локальной машине; результаты фиксируются в `REPORT.md`. (Скрипт `tools/profile_project.py` создаётся вместе с отчётом.)
+Профилирование запускается на локальной машине; результаты фиксируются в `REPORT.md`.
 
 ## Коды завершения
 | Код | Значение |

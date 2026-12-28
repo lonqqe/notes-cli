@@ -81,7 +81,6 @@ coverage run -m pytest tests/ -v
 coverage report
 coverage html
 ```
-Требование проекта — не менее 12 тестов и покрытие от 70%;
 
 ## Профилирование
 ```bash
